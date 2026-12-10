@@ -1,25 +1,28 @@
-import { useState } from "react";
-import "./App.css";
+function TodoList() {
+  const todos = [
+    { id: 1, text: "Learn JSX" },
+    { id: 2, text: "Understand props" },
+    { id: 3, text: "Master state & events" },
+  ];
 
-function Greeting({name, age}) {
-  return <h1>Hello, I am {name}!, and i am {age} years old.</h1>;
-}
-
-function App() {
-  const [name, setName] = useState("");
-
- function handleChange(event) {
-    const name = event.target.value;
-    setName(name);
-    console.log(name);
-  }
   return (
     <div>
-       <input type="text" placeholder="Enter your name" onChange= {handleChange} />
+      <h2>My React Todos</h2>
+      <ul>
+        {todos.map((todo) => (
+          <li key={todo.id}>{todo.text}</li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-// COMPONENT = Function that returns JSX
+function App() {
+  return (
+    <div>
+      <TodoList />
+    </div>
+  );
+}
 
 export default App;
