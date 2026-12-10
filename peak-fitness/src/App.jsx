@@ -1,12 +1,15 @@
-  const studio = "Peak Fitness Studio";
-  const year = new Date().getFullYear();
+  import Header from './components/Header';
+  import Footer from './components/Footer';  
+   
+  
   function App(){
-    return (
-        <><h1 className='title'>{studio}</h1>
-        <p>Stay fit at all times, with our small group classes.</p>
-        <p>&copy; {year} {studio}. All rights reserved.</p>
-      </>
-    )
-  }
+      return (
+          <>
+              <Header />
+              <p>Stay fit at all times, with our small group classes.</p>
+              <Footer />
+          </> 
+      )
+    }
 
-  export default App;
+    export default App;
