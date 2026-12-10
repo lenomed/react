@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 
 function Greeting({name, age}) {
@@ -5,19 +6,18 @@ function Greeting({name, age}) {
 }
 
 function App() {
-  const name = "Pedro";
-  const age = 24;
+  const [name, setName] = useState("");
 
+ function handleChange(event) {
+    const name = event.target.value;
+    setName(name);
+    console.log(name);
+  }
   return (
     <div>
-          <Greeting name={name} age={age} />
-          <Greeting name="Maria" age={25} />
-          <Greeting name="João" age={30} />
-          <Greeting name="Ana" age={28} />
-          <Greeting name="Carlos" age={35} />
-        </div>
-      );
-    
+       <input type="text" placeholder="Enter your name" onChange= {handleChange} />
+    </div>
+  );
 }
 
 // COMPONENT = Function that returns JSX
